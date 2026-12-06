@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florent Foucart Bayard — Formateur Numérique, IA & Médiateur Numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1e293b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.15);
+      --accent: #818cf8;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation fixe */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-dl {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-dl:hover {
+      border-color: var(--primary);
+      background: #283548;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #0b1120;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Sections globales */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 5.5rem;
+      padding-bottom: 4.5rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(56,189,248,0.14) 0%, rgba(129,140,248,0.06) 50%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--success);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 740px;
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-tags span {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #283548;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Grille Expertises (4 piliers) */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-glow);
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.45rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--primary);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Timeline Expériences */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+      transition: border-color 0.25s;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .exp-period {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .exp-place {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .exp-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .project-pill {
+      display: inline-block;
+      margin-top: 0.85rem;
+      margin-right: 0.5rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary);
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    /* Diplômes */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .edu-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .contact-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .nav-links, .nav-dl { display: none; }
+      .exp-card { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.5rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+
+    /* Impression propre sur fond blanc si le recruteur imprime */
+    @media print {
+      body { background: #ffffff; color: #0f172a; }
+      nav, .hero-actions { display: none; }
+      .card, .exp-card, .edu-card, .contact-box {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+        break-inside: avoid;
+      }
+      .hero-desc, .card ul, .exp-body p, .edu-card p, .contact-box p { color: #334155; }
+      .gradient-text { -webkit-text-fill-color: #0284c7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="brand">Florent <span>Foucart Bayard</span></a>
+      <div class="nav-links">
+        <a href="#expertises">Expertises</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#cursus">Diplômes</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="cv.pdf" download="CV_Florent_Foucart_Bayard.pdf" class="nav-dl">⬇ CV PDF</a>
+        <a href="#contact" class="nav-cta">Me contacter</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECTION ACCROCHE (HERO) -->
+  <section class="hero">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Disponible — CDD, Vacations & Sous-traitance B2B (BEHEFEF)
+    </div>
+    <h1>
+      Formateur <span class="gradient-text">Numérique & IA</span>,<br />
+      Soft Skills & Médiateur Numérique
+    </h1>
+    <p class="hero-desc">
+      Passionné par la transmission et l'accompagnement, je conçois et anime des parcours pédagogiques actifs et inclusifs pour rendre les savoirs accessibles à tous. J'interviens en présentiel, hybride ou à distance auprès des organismes de formation, entreprises et collectivités.
+    </p>
+    <div class="hero-tags">
+      <span>Inclusion Numérique</span>
+      <span>IA Générative</span>
+      <span>Ludopédagogie & Escape Games</span>
+      <span>Soft Skills & TRE</span>
+      <span>RAN & Culture Générale</span>
+      <span>FOAD / E-learning</span>
+    </div>
+    <div class="hero-actions">
+      <a href="cv.pdf" download="CV_Florent_Foucart_Bayard.pdf" class="btn-primary">
+        ⬇ Télécharger mon CV (PDF)
+      </a>
+      <a href="#contact" class="btn-secondary">
+        ✉️ Échanger sur un besoin
+      </a>
+    </div>
+  </section>
+
+  <!-- EXPERTISES & COMPÉTENCES -->
+  <section id="expertises">
+    <span class="section-label">Savoir-faire</span>
+    <h2 class="section-title">Mes domaines d'intervention</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Ingénierie Pédagogique</h3>
+        <ul>
+          <li>Analyse des besoins et cahier des charges</li>
+          <li>Conception de parcours et d'évaluations</li>
+          <li>Réalisation de contenus didactiques</li>
+          <li>Tutorat à distance (e-learning / FOAD)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎲</div>
+        <h3>Animation & Ludopédagogie</h3>
+        <ul>
+          <li>Animation de groupes multi-publics</li>
+          <li>Conception d'ateliers ludiques & RPG</li>
+          <li>Méthodes pédagogiques actives</li>
+          <li>Outils numériques : Canva & Genially</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Médiation & Inclusion</h3>
+        <ul>
+          <li>Acculturation à l'IA générative</li>
+          <li>Cybersécurité & hygiène numérique</li>
+          <li>Accompagnement démarches (FranceConnect)</li>
+          <li>Assistance informatique & Helpdesk</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Accompagnement & Soft Skills</h3>
+        <ul>
+          <li>Ateliers TRE (CV, lettre de motivation)</li>
+          <li>Communication & gestion de conflits</li>
+          <li>Accompagnement publics neuroatypiques</li>
+          <li>Rédaction de bilans et synthèses</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCES & RÉALISATIONS -->
+  <section id="experiences">
+    <span class="section-label">Parcours & Réalisations</span>
+    <h2 class="section-title">Expériences professionnelles</h2>
+    <div class="timeline">
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Depuis Janvier 2026</span>
+          <span class="exp-place">Valenciennes & Hauts-de-France</span>
+        </div>
+        <div class="exp-body">
+          <h3>Formateur en inclusion numérique & Médiateur Numérique (Freelance)</h3>
+          <div class="exp-company">BEHEFEF — Votre Soutien Connecté</div>
+          <p>Prestations de formation et sous-traitance B2B auprès d'organismes de formation (OF), d'entreprises en transition digitale et de collectivités pour des parcours certifiants et dispositifs d'inclusion numérique.</p>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Octobre 2026</span>
+          <span class="exp-place">Valenciennes</span>
+        </div>
+        <div class="exp-body">
+          <h3>Médiateur Numérique (Animation jeunesse)</h3>
+          <div class="exp-company">Centre Socio-Culturel Georges Dehove (ACSRV)</div>
+          <p>Collaboration avec le service jeunesse dans le cadre d'un atelier « Atout click » dédié à la sensibilisation et aux usages responsables de l'IA générative auprès de 12 jeunes (10 à 14 ans).</p>
+          <span class="project-pill">🔐 Escape Game : Mission IA / Labo Numérique de Chasse-Royale</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Sept. – Oct. 2025</span>
+          <span class="exp-place">Lille</span>
+        </div>
+        <div class="exp-body">
+          <h3>Formateur stagiaire FPA — Certification TAI (RNCP 4)</h3>
+          <div class="exp-company">SJT Lille</div>
+          <p>Révision et préparation aux examens de certification pour un public Technicien d'Assistance en Informatique via un bi-atelier (Module Helpdesk et TRE). Accompagnement individualisé d'une apprenante neuroatypique.</p>
+          <span class="project-pill">⚙️ Dispositif Post'Pro Tech'</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Juin – Juillet 2025</span>
+          <span class="exp-place">Lille</span>
+        </div>
+        <div class="exp-body">
+          <h3>Formateur stagiaire FPA — Dispositif O2R</h3>
+          <div class="exp-company">AFEC Lille</div>
+          <p>Conception et animation d'un atelier ludopédagogique en Remise à Niveau (RAN) et éducation financière auprès d'un public jeune (16 à 21 ans, ASE sous engagement EVA).</p>
+          <span class="project-pill">⚔️ Jeu de rôle augmenté style RPG : « La fabrique des héros »</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Janv. 2025 – Nov. 2026</span>
+          <span class="exp-place">Valenciennes</span>
+        </div>
+        <div class="exp-body">
+          <h3>Formateur Bénévole FLE (Français Langue Étrangère)</h3>
+          <div class="exp-company">Secours Catholique & Apprendre Ensemble 59</div>
+          <p>Animation de cours et ateliers auprès de publics allophones (demandeurs d'asile et parcours d'acquisition de la nationalité française).</p>
+          <span class="project-pill">📱 Expérimentation FOAD asynchrone & micro-learning (A1/A2)</span>
+          <span class="project-pill">📄 Ateliers TRE hebdomadaires (FOS A2/B1) & CV/LM (A1)</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-meta">
+          <span class="exp-period">Mai – Juin 2022</span>
+          <span class="exp-place">Petite-Forêt</span>
+        </div>
+        <div class="exp-body">
+          <h3>Médiateur Numérique (Stage pratique)</h3>
+          <div class="exp-company">Espace Emploi Numérique — Mairie de Petite-Forêt</div>
+          <p>Animation de l'atelier « Atout'Age » sur la cybersécurité et l'hygiène numérique (public seniors). Aide rédactionnelle CV/LM et accompagnement aux démarches administratives via FranceConnect.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIPLÔMES & CERTIFICATIONS -->
+  <section id="cursus">
+    <span class="section-label">Formation</span>
+    <h2 class="section-title">Diplômes & Qualifications</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-year">Juillet 2026</div>
+          <h3>TP Formateur Professionnel d'Adultes (Bac +2)</h3>
+        </div>
+        <p>AFPA Roubaix</p>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-year">Octobre 2024</div>
+          <h3>TP Technicien d'Assistance en Informatique (Bac Pro)</h3>
+        </div>
+        <p>SJT Lille</p>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-year">Novembre 2023</div>
+          <h3>TP Installateur Dépanneur Informatique (CAP/BEP)</h3>
+        </div>
+        <p>ADAPECO Roubaix</p>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-year">Avril – Juin 2022</div>
+          <h3>Qualification Médiateur Numérique</h3>
+        </div>
+        <p>Simplon.co Valenciennes</p>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-year">2011 – 2014</div>
+          <h3>DAEU A (Option Littéraire)</h3>
+        </div>
+        <p>Université Polytechnique Hauts-de-France</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <span class="section-label">Contact</span>
+      <h2>Travaillons ensemble</h2>
+      <p>Disponible pour vos modules de formation, ateliers de médiation numérique ou prestations B2B. Recommandations et bilans professionnels disponibles sur demande (OF, Tiers-Lieu et FLE).</p>
+      <div class="contact-links">
+        <a href="tel:+33762853165" class="contact-chip">📞 07.62.85.31.65</a>
+        <a href="mailto:behefef.contact.pro@gmail.com" class="contact-chip">✉️ behefef.contact.pro@gmail.com</a>
+        <a href="https://www.linkedin.com/in/florentfoucartbayard" target="_blank" rel="noopener" class="contact-chip">🔗 LinkedIn</a>
+        <a href="https://linktr.ee/behefef.contact.pro" target="_blank" rel="noopener" class="contact-chip">🌐 Linktree</a>
+        <a href="cv.pdf" download="CV_Florent_Foucart_Bayard.pdf" class="contact-chip">⬇ Télécharger le CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Florent Foucart Bayard — BEHEFEF (Votre Soutien Connecté). Tous droits réservés.
+  </footer>
+
+</body>
+</html>
